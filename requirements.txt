@@ -1,0 +1,17 @@
+
+PySide6
+ollama
+python-dotenv
+opencv-python
+mss
+Pillow
+pyautogui
+faster-whisper
+sounddevice
+soundfile
+edge-tts
+pygame
+playwright
+
+openpyxl
+python-docx

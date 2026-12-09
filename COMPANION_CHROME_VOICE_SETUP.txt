@@ -1,0 +1,45 @@
+JARVIS companion + Chrome + camera setup
+=======================================
+
+COMPANION CHAT
+--------------
+Type `/companion hello` in the chat box to use the separate companion model.
+Type normal requests (without /companion) for the task-capable OpenRouter agent.
+The companion route does not receive desktop tools. Set
+OPENROUTER_COMPANION_MODEL in .env to a model available through OpenRouter.
+
+CHROME
+------
+The project includes a visible Playwright Chrome controller:
+    python -m playwright install chromium
+    python browser_agent.py
+It launches Chrome (channel=chrome) with a persistent local profile.
+Commands: open URL, search QUERY, read, click TEXT, fill LABEL,
+upload LABEL, screenshot, quit.
+New domains and uploads require approval. The browser controller is currently
+a separate visible utility; it is not yet exposed as a general autonomous
+browser tool to the cloud agent.
+
+CAMERA
+------
+Start the existing "Start camera coach" control to enable visible camera
+preview and periodic visual suggestions. The camera is user-controlled.
+Camera snapshots are sent to the configured OpenRouter vision model only while
+Agent Mode or Camera Coach is active. Neither mode streams continuous video.
+
+VOICE
+-----
+Agent Mode uses local Faster-Whisper transcription, OpenRouter responses, and
+Edge TTS speech output. It is turn-based rather than full-duplex Realtime.
+Opening apps/sites and creating documents require explicit approval.
+
+PRIVACY
+-------
+Camera use is explicit and visible. Do not point the camera at other people
+without their knowledge/consent. Keep API keys in .env, never in prompts,
+documents, or source files.
+
+
+Agent Mode and Camera Coach keep the camera off until explicitly started. One
+current frame is attached to each Agent Mode voice turn; no continuous video
+is sent. Camera frame saving is off by default and can be enabled in settings.

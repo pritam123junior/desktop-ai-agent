@@ -1,0 +1,25 @@
+JARVIS / OpenRouter quick setup
+==============================
+
+OpenRouter is the only cloud model API used by this application. Task chat,
+tool planning, companion chat, and image analysis all use the OpenRouter API.
+Voice transcription runs locally; Edge TTS is used for speech output.
+
+1) Create an API key: https://openrouter.ai/keys
+2) Copy .env.example to .env
+3) Set OPENROUTER_API_KEY to your private key
+4) Choose available model IDs in OPENROUTER_MODELS,
+   OPENROUTER_VISION_MODELS, and OPENROUTER_COMPANION_MODEL:
+   https://openrouter.ai/models
+5) Install:
+     pip install -r requirements.txt
+6) Run:
+     python app.py
+
+The default model list uses Google Gemini models through OpenRouter. Requests
+are capped at 8,192 output tokens. Keep .env private; never upload it or paste
+the key into chat.
+
+Agent Mode is turn-based. Faster-Whisper transcribes speech locally; each
+transcript and optional camera snapshot is sent to OpenRouter for a response.
+No OpenAI API key or Realtime voice endpoint is used by this app.
